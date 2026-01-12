@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: perplexity-ui
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://perplexity-latest-gxed.onrender.com
+    healthCheckPath: /
+

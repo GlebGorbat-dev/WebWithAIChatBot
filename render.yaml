@@ -1,0 +1,24 @@
+services:
+  # Backend API Service (already deployed)
+  - type: web
+    name: perplexity-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd server && uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+
+  # Frontend UI Service
+  - type: web
+    name: perplexity-ui
+    env: node
+    buildCommand: cd client && npm install && npm run build
+    startCommand: cd client && npm start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://perplexity-latest-gxed.onrender.com
+    staticPublishPath: ./client/.next
+
